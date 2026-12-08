@@ -18,6 +18,10 @@ raden is an optimization solver for scheduling, routing and assignment problems,
 
 With precise error detection, human-readable logs, highly optimized algorithms, and the freedom to plug in your own logic, raden is recommended as the core of an agent harness for building mathematical optimization systems.
 
+## Example
+
+[`examples/jobshop`](examples/jobshop) solves the job-shop benchmarks ft06 (reaches the optimum, 55) and ft10 (937–941 against the optimum 930), and keeps every output of the run: the model definition, the solver log, the progress of the objective, and an independent audit of the schedule, including one that catches a deliberately broken schedule.
+
 ## Usage
 
 Just tell your AI agent: "Build an optimization program using raden."
