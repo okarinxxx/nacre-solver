@@ -1,0 +1,78 @@
+#ifndef RADEN_CBLS_ASSIGNMENT_VALUE_H
+#define RADEN_CBLS_ASSIGNMENT_VALUE_H
+
+#include <memory>
+#include <optional>
+#include <span>
+#include <type_traits>
+#include <utility>
+
+#include "raden/cbls/set_op.h"
+#include "raden/util/hash.h"
+#include "raden/util/strong_id.h"
+#include "raden/util/traits.h"
+
+namespace raden::cbls {
+
+namespace detail {
+
+template <class A>
+struct AssignmentGroupType {
+    using Type = A;
+};
+
+template <SetContainer S>
+struct AssignmentGroupType<S> {
+    using Type = typename S::value_type;
+};
+
+template <class U>
+struct AssignmentGroupType<std::optional<U>> {
+    using Type = U;
+};
+
+template <class A>
+using AssignmentGroup = typename AssignmentGroupType<A>::Type;
+
+template <class A>
+concept AssignmentValue = raden::util::StrongIdType<AssignmentGroup<A>>;
+
+template <AssignmentValue A, class Pred>
+bool AnySharedGroup(const A& lhs, const A& rhs, Pred pred) {
+    if constexpr (raden::util::StrongIdType<A>) {
+        return lhs == rhs && pred(lhs);
+    } else if constexpr (raden::util::IsOptionalV<A>) {
+        return lhs.has_value() && lhs == rhs && pred(*lhs);
+    } else {
+        const bool lhs_is_smaller = lhs.size() <= rhs.size();
+        const A& smaller = lhs_is_smaller ? lhs : rhs;
+        const A& larger = lhs_is_smaller ? rhs : lhs;
+        for (const AssignmentGroup<A> group : smaller) {
+            if (larger.contains(group) && pred(group)) return true;
+        }
+        return false;
+    }
+}
+
+template <class Arg>
+concept BoundToNamedVariable = std::is_lvalue_reference_v<Arg>;
+
+template <class Arg>
+    requires BoundToNamedVariable<Arg> && AssignmentValue<std::remove_cvref_t<Arg>>
+decltype(auto) GroupsOf(Arg&& value) {
+    using A = std::remove_cvref_t<Arg>;
+    if constexpr (raden::util::StrongIdType<A>) {
+        return std::span<const A, 1>(&value, 1);
+    } else if constexpr (raden::util::IsOptionalV<A>) {
+        using U = AssignmentGroup<A>;
+        return value.has_value() ? std::span<const U>(std::addressof(*value), 1) : std::span<const U>();
+    } else {
+        return std::as_const(value);
+    }
+}
+
+}  // namespace detail
+
+}  // namespace raden::cbls
+
+#endif  // RADEN_CBLS_ASSIGNMENT_VALUE_H

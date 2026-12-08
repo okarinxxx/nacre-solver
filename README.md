@@ -1,10 +1,10 @@
-# nacre
+# raden
 
 English | [日本語](README.ja.md)
 
 > **Beta**: The API may change without notice.
 
-nacre is an optimization solver based on Constraint-Based Local Search (CBLS), written in C++20 and distributed as a header-only library.
+raden is an optimization solver for scheduling, routing and assignment problems, written in C++20 and distributed as a header-only library. It is based on Constraint-Based Local Search (CBLS) and designed to be used by AI agents.
 
 ## Features
 
@@ -16,11 +16,11 @@ nacre is an optimization solver based on Constraint-Based Local Search (CBLS), w
   - Independent checker: Separately from the search, every constraint is re-evaluated from the input values to verify the solution (`audit::Checker`).
 - **Human-readable logs**: The structure of the model and the progress of the optimization are written to logs in a form that is easy for people to read. You can understand the model design and how the optimization progressed from the logs, without closely reviewing the source code the AI generated.
 
-With precise error detection, human-readable logs, highly optimized algorithms, and the freedom to plug in your own logic, nacre is recommended as the core of an agent harness for building mathematical optimization systems.
+With precise error detection, human-readable logs, highly optimized algorithms, and the freedom to plug in your own logic, raden is recommended as the core of an agent harness for building mathematical optimization systems.
 
 ## Usage
 
-Just tell your AI agent: "Build an optimization program using nacre."
+Just tell your AI agent: "Build an optimization program using raden."
 
 There is no documentation of features or usage. If you want to know something, have your agent read the code and explain it.
 
@@ -31,9 +31,9 @@ There is no documentation of features or usage. If you want to know something, h
 - A C++20 compiler
 - Boost 1.90.0 (headers only)
 - spdlog 1.17.0
-- libpq from PostgreSQL 18.3 (optional; only needed for `nacre/io/postgres.h`)
+- libpq from PostgreSQL 18.3 (optional; only needed for `raden/io/postgres.h`)
 
-Add `src` to your include path; headers are included as `#include "nacre/..."`.
+Add `src` to your include path; headers are included as `#include "raden/..."`.
 
 ## License
 
