@@ -1,0 +1,8 @@
+build/
+out/
+.vs/
+.vscode/
+tmp/
+__pycache__/
+.claude/settings.local.json
+.claude/worktrees/
